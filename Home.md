@@ -113,7 +113,7 @@ In the following tables, "yes" means that hiding technique has been implemented,
 |superblock_slack|-|-|yes|Exploit Superblock slack|
 |osd2|-|-|yes|Use of osd2 Bytes in Inodes|
 |obso_faddr|-|-|yes|Use of Inode field obso_faddr|
-|nanoseconds|-|no| <ul><li>- [x] </li></ul>|Use of Nanosecond Timestamp part|
+|nanoseconds|-|no|yes|Use of Nanosecond Timestamp part|
 
 
 ## Researched hiding techniques
