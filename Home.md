@@ -11,10 +11,10 @@ This Wiki is based on the documentation found within the repository and the pape
 
 # Table of contents
 
-1. [What is _fishy_?](https://github.com/dasec/fishy/wiki/fishy:-A-framework-for-filesystem-based-data-hiding-techniques#what-is-fishy)
-2. [Requirements](https://github.com/dasec/fishy/wiki/fishy:-A-framework-for-filesystem-based-data-hiding-techniques#requirements)
-3. [Installation](https://github.com/dasec/fishy/wiki/fishy:-A-framework-for-filesystem-based-data-hiding-techniques#installation)
-4. [Filesystems and Hiding Techniques](https://github.com/dasec/fishy/wiki/fishy:-A-framework-for-filesystem-based-data-hiding-techniques#filesystems-and-hiding-techniques)
+1. [What is _fishy_?](https://github.com/dasec/fishy/wiki/Home#what-is-fishy)
+2. [Requirements](https://github.com/dasec/fishy/wiki/Home#requirements)
+3. [Installation](https://github.com/dasec/fishy/wiki/Home#installation)
+4. [Filesystems and Hiding Techniques](https://github.com/dasec/fishy/wiki/Home#filesystems-and-hiding-techniques)
 
 
 # What is _fishy_?
