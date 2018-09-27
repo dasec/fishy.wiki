@@ -1,6 +1,6 @@
 Welcome to the Wiki for _fishy_: A framework for filesystem based data hiding techniques!
 
-This page will give you an introduction to _fishy.
+This page will give you an introduction to _fishy_.
 
 If you are looking for a more in-depth presentation on the architecture of the system, [look here](https://github.com/dasec/fishy/wiki/Architecture).
 
