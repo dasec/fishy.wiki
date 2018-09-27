@@ -15,6 +15,9 @@
 One of the goals during development of _fishy_ was keeping a modular structure. Separate layers enable the encapsulation of functions. The logical procedure of using _fishy_ is as follows:
 The _CLI_ (Command Line Interface) evaluates the parameters entered by the user and calls the appropriate _hiding technique wrapper_ which checks the file system type and calls for the appropriate _hiding technique_. If the _hiding technique_ is calling its write method, it will write a json file to disk containing metadata used to restore the hidden data.
 
+![Modular structure of the framework fishy](https://imgur.com/uKJjgW3)
+
+
 The command line argument parsing is implemented in _cli.py_ while the _hiding technique wrapper_ is located in the root module. They convert input data into streams, cast/read/write the specific _hiding technique_ metadata and call the appropriate methods related to the chosen _hiding technique_.
 
 File system type detection of a certain image happens through the _hiding technique wrapper_ which calls on the _filesystem_detector_. The _filesystem_detector_ uses filesystem detection methods implemented in the filesystem modules.
