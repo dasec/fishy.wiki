@@ -129,7 +129,7 @@ In addition to the ones already implemented, multiple other hiding techniques ha
 |gdt_slack|-|-|no|Exploitation of GDT Slack Space|
 |groupdescr_reserved|-|-|no|Use of reserved space in Group Descriptor|
 |gdt_backups|-|-|no|Exploitation of GDT Backup Copies|
-|blockbitmap_slack|-|-|no|Exploitaiton of Block Bitmap Slack|
+|blockbitmap_slack|-|-|no|Exploitation of Block Bitmap Slack|
 |inodebitmap_slack|-|-|no|Exploitation of Inode Bitmap Slack|
 |inode_slack|-|-|no|Exploitation of Inode Record Slack|
 |inode_reserved|-|-|no|Use of reserved space in Inode Struct|
