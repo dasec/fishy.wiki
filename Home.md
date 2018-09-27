@@ -100,20 +100,20 @@ sudo apt-get install texlive-formats-extra
 # Filesystems and Hiding Techniques
 As of August 2018 _fishy_ supports three filesystems: FAT, NTFS and ext4. Each one has a set of hiding techniques that are already implemented.
 
-In the following tables, "yes" means that hiding technique has been implemented, "no" means they have been researched and are considered in progress and "-" means that the hiding technique is not compatible with the corresponding filesystem.
+In the following tables, "&#10003;" means that hiding technique has been implemented, "&#10060;" means they have been researched and are considered in progress and "-" means that the hiding technique is not compatible with the corresponding filesystem.
 
 ## Implemented Hiding Techniques
 |Command|FAT|NTFS|EXT4|Description|
 |-------|---|----|----|-----------|
-|fileslack|yes|yes|yes|Uses file slack to hide data|
-|mftslack|-|yes|-|Uses MFT Entry Slack|
-|addcluster|yes|yes|no|Allocate additional cluster to data|
-|badcluster|yes|yes|no|Bad Cluster allocation|
-|reserved_gdt_blocks|-|-|yes|Exploit reserved GDT block|
-|superblock_slack|-|-|yes|Exploit Superblock slack|
-|osd2|-|-|yes|Use of osd2 Bytes in Inodes|
-|obso_faddr|-|-|yes|Use of Inode field obso_faddr|
-|nanoseconds|-|no|yes|Use of Nanosecond Timestamp part|
+|fileslack|&#10003;|&#10003;|&#10003;|Uses file slack to hide data|
+|mftslack|-|&#10003;|-|Uses MFT Entry Slack|
+|addcluster|&#10003;|&#10003;|&#10060;|Allocate additional cluster to data|
+|badcluster|&#10003;|&#10003;|&#10060;|Bad Cluster allocation|
+|reserved_gdt_blocks|-|-|&#10003;|Exploit reserved GDT block|
+|superblock_slack|-|-|&#10003;|Exploit Superblock slack|
+|osd2|-|-|&#10003;|Use of osd2 Bytes in Inodes|
+|obso_faddr|-|-|&#10003;|Use of Inode field obso_faddr|
+|nanoseconds|-|&#10060;|&#10003;|Use of Nanosecond Timestamp part|
 
 
 ## Researched hiding techniques
@@ -121,19 +121,19 @@ In addition to the ones already implemented, multiple other hiding techniques ha
 
 |Command|FAT|NTFS|EXT4|Description|
 |-------|---|----|----|-----------|
-|ads|-|no|-|Use of Alternate Data Streams|
-|superblock_reserved|-|-|no|Use of reserved space in Superblocks|
-|superblock_backups|-|-|no|Exploitation of Superblock Backups|
-|bootsector|no|no|no|Exploitation of Partition Bootsector|
-|null_dir_entries|-|-|no|Exploitation of Directory Entries|
-|gdt_slack|-|-|no|Exploitation of GDT Slack Space|
-|groupdescr_reserved|-|-|no|Use of reserved space in Group Descriptor|
-|gdt_backups|-|-|no|Exploitation of GDT Backup Copies|
-|blockbitmap_slack|-|-|no|Exploitation of Block Bitmap Slack|
-|inodebitmap_slack|-|-|no|Exploitation of Inode Bitmap Slack|
-|inode_slack|-|-|no|Exploitation of Inode Record Slack|
-|inode_reserved|-|-|no|Use of reserved space in Inode Struct|
-|uninit_datastructure|-|-|no|Exploitation of Data Structures in Uninitialized Block Groups|
+|ads|-|&#10060;|-|Use of Alternate Data Streams|
+|superblock_reserved|-|-|&#10060;|Use of reserved space in Superblocks|
+|superblock_backups|-|-|&#10060;|Exploitation of Superblock Backups|
+|bootsector|&#10060;|&#10060;|&#10060;|Exploitation of Partition Bootsector|
+|null_dir_entries|-|-|&#10060;|Exploitation of Directory Entries|
+|gdt_slack|-|-|&#10060;|Exploitation of GDT Slack Space|
+|groupdescr_reserved|-|-|&#10060;|Use of reserved space in Group Descriptor|
+|gdt_backups|-|-|&#10060;|Exploitation of GDT Backup Copies|
+|blockbitmap_slack|-|-|&#10060;|Exploitation of Block Bitmap Slack|
+|inodebitmap_slack|-|-|&#10060;|Exploitation of Inode Bitmap Slack|
+|inode_slack|-|-|&#10060;|Exploitation of Inode Record Slack|
+|inode_reserved|-|-|&#10060;|Use of reserved space in Inode Struct|
+|uninit_datastructure|-|-|&#10060;|Exploitation of Data Structures in Uninitialized Block Groups|
 
 
 
