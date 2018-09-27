@@ -99,18 +99,44 @@ sudo apt-get install texlive-formats-extra
 
 # Filesystems and Hiding Techniques
 As of August 2018 _fishy_ supports three filesystems: FAT, NTFS and ext4. Each one has a set of hiding techniques that are already implemented.
-The following techniques have been implemented and tested: 
 
+In the following tables, "yes" means that hiding technique has been implemented, "no" means they have been researched and are considered in progress and "-" means that the hiding technique is not compatible with the corresponding filesystem.
+
+## Implemented Hiding Techniques
 |Command|FAT|NTFS|EXT4|Description|
 |-------|---|----|----|-----------|
 |fileslack|yes|yes|yes|Uses file slack to hide data|
-|mftslack|no|yes|no|Uses MFT Entry Slack|
+|mftslack|-|yes|-|Uses MFT Entry Slack|
 |addcluster|yes|yes|no|Allocate additional cluster to data|
 |badcluster|yes|yes|no|Bad Cluster allocation|
-|reserved_gdt_blocks|no|no|yes|Exploit reserved GDT block|
-|superblock_slack|no|no|yes|Exploit Superblock slack|
-|osd2|no|no|yes|Use of osd2 Bytes in Inodes|
-|obso_faddr|no|no|yes|Use of Inode field obso_faddr|
+|reserved_gdt_blocks|-|-|yes|Exploit reserved GDT block|
+|superblock_slack|-|-|yes|Exploit Superblock slack|
+|osd2|-|-|yes|Use of osd2 Bytes in Inodes|
+|obso_faddr|-|-|yes|Use of Inode field obso_faddr|
+|nanoseconds|-|no|yes|Use of Nanosecond Timestamp part|
+
+
+## Researched hiding techniques
+In addition to the ones already implemented, multiple other hiding techniques have been researched and are in progress.
+
+|Command|FAT|NTFS|EXT4|Description|
+|-------|---|----|----|-----------|
+|ads|-|no|-|Use of Alternate Data Streams|
+|superblock_reserved|-|-|no|Use of reserved space in Superblocks|
+|superblock_backups|-|-|no|Exploitation of Superblock Backups|
+|bootsector|no|no|no|Exploitation of Partition Bootsector|
+|null_dir_entries|-|-|no|Exploitation of Directory Entries|
+|gdt_slack|-|-|no|Exploitation of GDT Slack Space|
+|groupdescr_reserved|-|-|no|Use of reserved space in Group Descriptor|
+|gdt_backups|-|-|no|Exploitation of GDT Backup Copies|
+|blockbitmap_slack|-|-|no|Exploitaiton of Block Bitmap Slack|
+|inodebitmap_slack|-|-|no|Exploitation of Inode Bitmap Slack|
+|inode_slack|-|-|no|Exploitation of Inode Record Slack|
+|inode_reserved|-|-|no|Use of reserved space in Inode Struct|
+|uninit_datastructure|-|-|no|Exploitation of Data Structures in Uninitialized Block Groups|
+
+
+
 
 Additionally, there are two more commands related to the hiding techniques:
 * fattools: Provides information about a FAT system
