@@ -4,7 +4,7 @@ This page will give you an introduction to _fishy_.
 
 If you are looking for a more in-depth presentation on the architecture of the system, [look here](https://github.com/dasec/fishy/wiki/Architecture).
 
-To get a more detailed look at the currently implemented Hiding Techniques, [visit this site](https://github.com/dasec/fishy/wiki/Hiding-Technique).
+To get a more detailed look at the currently implemented Hiding Techniques, [visit this site](https://github.com/dasec/fishy/wiki/Hiding-Techniques).
 
 This Wiki is based on the documentation found within the repository and the paper "_Adrian V. Kailus, Christian Hecht, Thomas Göbel und Lorenz Liebler, „fishy – Ein Framework zur Umsetzung von Verstecktechniken in Dateisystemen“, in D-A-CH Security, Gelsenkirchen (Germany), September 2018._".
 
