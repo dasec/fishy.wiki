@@ -116,8 +116,8 @@ In the following tables, "&#10003;" means the respective hiding technique has al
 |nanoseconds|-|&#10007;|&#10003;|Use of Nanosecond Timestamp part|
 
 
-## Researched hiding techniques
-In addition to the ones already implemented, multiple other hiding techniques have been researched and are in progress.
+## Researched Hiding Techniques
+In addition to the ones already implemented, multiple other hiding techniques have been researched and are planned to be implemented, i.e., the development is currently in progress.
 
 |Command|FAT|NTFS|EXT4|Description|
 |-------|---|----|----|-----------|
