@@ -100,7 +100,7 @@ sudo apt-get install texlive-formats-extra
 # Filesystems and Hiding Techniques
 As of August 2018 _fishy_ supports three filesystems: FAT, NTFS and ext4. Each one has a set of hiding techniques that are already implemented.
 
-In the following tables, "&#10003;" means the respective hiding technique has already been implemented, "&#10007;" means the hiding techniques have been researched and are considered in progress, and "-" means that the hiding technique is not compatible with the corresponding filesystem.
+In the following tables, "&#10003;" means the respective hiding technique has already been implemented, "&#10007;" means the respective hiding techniques have been researched and are considered in progress, and "-" means that the hiding technique is not compatible with the corresponding filesystem.
 
 ## Implemented Hiding Techniques
 |Command|FAT|NTFS|EXT4|Description|
