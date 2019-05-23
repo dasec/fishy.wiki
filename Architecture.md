@@ -1,13 +1,13 @@
 # Table of Contents
 
-1. [Introduction](https://github.com/MC68/Test/wiki/Architecture#introduction)
-2. [CLI](https://github.com/MC68/Test/wiki/Architecture#cli) 
-3. [Hiding Technique Wrapper](https://github.com/MC68/Test/wiki/Architecture#hiding-technique-wrapper)
-4. [Hiding Technique](https://github.com/MC68/Test/wiki/Architecture#hiding-technique)
-5. [Filesystem Detector](https://github.com/MC68/Test/wiki/Architecture#filesystem-detector)
-6. [Metadata Handling](https://github.com/MC68/Test/wiki/Architecture#metadata-handling)
-7. [Generating Test Images](https://github.com/MC68/Test/wiki/Architecture#generating-test-images)
-8. [Filesystem Info](https://github.com/MC68/Test/wiki/Architecture#filesystem-info)
+1. [Introduction](https://github.com/dasec/fishy/wiki/Architecture#introduction)
+2. [CLI](https://github.com/dasec/fishy/wiki/Architecture#cli) 
+3. [Hiding Technique Wrapper](https://github.com/dasec/fishy/wiki/Architecture#hiding-technique-wrapper)
+4. [Hiding Technique](https://github.com/dasec/fishy/wiki/Architecture#hiding-technique)
+5. [Filesystem Detector](https://github.com/dasec/fishy/wiki/Architecture#filesystem-detector)
+6. [Metadata Handling](https://github.com/dasec/fishy/wiki/Architecture#metadata-handling)
+7. [Generating Test Images](https://github.com/dasec/fishy/wiki/Architecture#generating-test-images)
+8. [Filesystem Info](https://github.com/dasec/fishy/wiki/Architecture#filesystem-info)
 
 
 # Introduction
@@ -49,7 +49,7 @@ __Warning__: The clear method does not perform erasure of data in terms of any r
 
 Besides read, write and clear it is possible to implement additional methods for hiding techniques.
 
-To get more information about each currently implemented hiding technique, visit [the dedicated page](https://github.com/MC68/Test/wiki/Hiding-Techniques).
+To get more information about each currently implemented hiding technique, visit [the dedicated page](https://github.com/dasec/fishy/wiki/Hiding-Techniques).
 
 
 # Filesystem detector
