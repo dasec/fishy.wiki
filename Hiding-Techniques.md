@@ -1,17 +1,17 @@
 # Table of Contents
-1. [File Slack (FAT, NTFS, EXT4)](https://github.com/MC68/Test/wiki/Hiding-Techniques#file-slack)
-2. [MFT Slack (NTFS)](https://github.com/MC68/Test/wiki/Hiding-Techniques#mft-slack)
-3. [Additional Cluster Allocation (FAT, NTFS)](https://github.com/MC68/Test/wiki/Hiding-Techniques#additional-cluster-allocation)
-4. [Bad Cluster Allocation (FAT, NTFS)](https://github.com/MC68/Test/wiki/Hiding-Techniques#bad-cluster-allocation)
-5. [Reserved GDT Blocks (EXT4)](https://github.com/MC68/Test/wiki/Hiding-Techniques#reserved-gdt-blocks)
-6. [Superblock Slack (EXT4, APFS)](https://github.com/MC68/Test/wiki/Hiding-Techniques#superblock-slack)
-7. [OSD2 (EXT4)](https://github.com/MC68/Test/wiki/Hiding-Techniques#osd2)
-8. [obso_faddr (EXT4)](https://github.com/MC68/Test/wiki/Hiding-Techniques#obso_faddr)
-9. [Inode Padding (APFS)](https://github.com/MC68/Test/wiki/Hiding-Techniques#Inode-Padding)
-10. [write_gen (APFS)](https://github.com/MC68/Test/wiki/Hiding-Techniques#write_gen)
-11. [Timestamp Hiding (APFS)](https://github.com/MC68/Test/wiki/Hiding-Techniques#Timestamp-Hiding)
-12. [Extended Field Padding (APFS)](https://github.com/MC68/Test/wiki/Hiding-Techniques#Extended-Field-Padding)
-13. [Additional Commands (fattools, metadata)](https://github.com/MC68/Test/wiki/Hiding-Techniques#additional-commands)
+1. [File Slack (FAT, NTFS, EXT4)](https://github.com/dasec/fishy/wiki/Hiding-Techniques#file-slack)
+2. [MFT Slack (NTFS)](https://github.com/dasec/fishy/wiki/Hiding-Techniques#mft-slack)
+3. [Additional Cluster Allocation (FAT, NTFS)](https://github.com/dasec/fishy/wiki/Hiding-Techniques#additional-cluster-allocation)
+4. [Bad Cluster Allocation (FAT, NTFS)](https://github.com/dasec/fishy/wiki/Hiding-Techniques#bad-cluster-allocation)
+5. [Reserved GDT Blocks (EXT4)](https://github.com/dasec/fishy/wiki/Hiding-Techniques#reserved-gdt-blocks)
+6. [Superblock Slack (EXT4, APFS)](https://github.com/dasec/fishy/wiki/Hiding-Techniques#superblock-slack)
+7. [OSD2 (EXT4)](https://github.com/dasec/fishy/wiki/Hiding-Techniques#osd2)
+8. [obso_faddr (EXT4)](https://github.com/dasec/fishy/wiki/Hiding-Techniques#obso_faddr)
+9. [Inode Padding (APFS)](https://github.com/dasec/fishy/wiki/Hiding-Techniques#Inode-Padding)
+10. [write_gen (APFS)](https://github.com/dasec/fishy/wiki/Hiding-Techniques#write_gen)
+11. [Timestamp Hiding (APFS)](https://github.com/dasec/fishy/wiki/Hiding-Techniques#Timestamp-Hiding)
+12. [Extended Field Padding (APFS)](https://github.com/dasec/fishy/wiki/Hiding-Techniques#Extended-Field-Padding)
+13. [Additional Commands (fattools, metadata)](https://github.com/dasec/fishy/wiki/Hiding-Techniques#additional-commands)
 
 # File Slack
 The _fileslack_ subcommand provides functionality to read, write and clean the file slack of files in a filesystem.
@@ -379,7 +379,7 @@ $ fishy -d testfs-apfs.dd xfield_padding -m metadata.json -c
 
 # Additional Commands
 
-In addition to creating a test image (to see how that's done [visit this page](https://github.com/MC68/Test/wiki/Architecture#generating-test-images)) and the hiding techniques, there are two more commands to help you use this toolkit.
+In addition to creating a test image (to see how that's done [visit this page](https://github.com/dasec/fishy/wiki/Architecture#generating-test-images)) and the hiding techniques, there are two more commands to help you use this toolkit.
 
 ## FATtools
 
