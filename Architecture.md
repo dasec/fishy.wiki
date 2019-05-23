@@ -1,13 +1,13 @@
 # Table of Contents
 
-1. [Introduction](https://github.com/dasec/fishy/wiki/Architecture#introduction)
-2. [CLI](https://github.com/dasec/fishy/wiki/Architecture#cli) 
-3. [Hiding Technique Wrapper](https://github.com/dasec/fishy/wiki/Architecture#hiding-technique-wrapper)
-4. [Hiding Technique](https://github.com/dasec/fishy/wiki/Architecture#hiding-technique)
-5. [Filesystem Detector](https://github.com/dasec/fishy/wiki/Architecture#filesystem-detector)
-6. [Metadata Handling](https://github.com/dasec/fishy/wiki/Architecture#metadata-handling)
-7. [Generating Test Images](https://github.com/dasec/fishy/wiki/Architecture#generating-test-images)
-8. [Filesystem Info](https://github.com/dasec/fishy/wiki/Architecture#filesystem-info)
+1. [Introduction](https://github.com/MC68/Test/wiki/Architecture#introduction)
+2. [CLI](https://github.com/MC68/Test/wiki/Architecture#cli) 
+3. [Hiding Technique Wrapper](https://github.com/MC68/Test/wiki/Architecture#hiding-technique-wrapper)
+4. [Hiding Technique](https://github.com/MC68/Test/wiki/Architecture#hiding-technique)
+5. [Filesystem Detector](https://github.com/MC68/Test/wiki/Architecture#filesystem-detector)
+6. [Metadata Handling](https://github.com/MC68/Test/wiki/Architecture#metadata-handling)
+7. [Generating Test Images](https://github.com/MC68/Test/wiki/Architecture#generating-test-images)
+8. [Filesystem Info](https://github.com/MC68/Test/wiki/Architecture#filesystem-info)
 
 
 # Introduction
@@ -49,7 +49,7 @@ __Warning__: The clear method does not perform erasure of data in terms of any r
 
 Besides read, write and clear it is possible to implement additional methods for hiding techniques.
 
-To get more information about each currently implemented hiding technique, visit [the dedicated page](https://github.com/dasec/fishy/wiki/Hiding-Techniques).
+To get more information about each currently implemented hiding technique, visit [the dedicated page](https://github.com/MC68/Test/wiki/Hiding-Techniques).
 
 
 # Filesystem detector
@@ -116,9 +116,18 @@ As of this moment, you still have to generate the ext4 image manually.
     sudo mv <files> /tmp/mount_tmp/
 ```
 
+## APFS
+
+As of right now, you have manually create an APFS image using a macOS machine. This can be achieved through multiple means, though it might be the most comfortable to use an external tool like [AutoDMG](https://github.com/MagerValp/AutoDMG). An official guide to create .dmg images can be found [here](https://support.apple.com/en-gb/guide/disk-utility/dskutl11888/16.0/mac/10.13). Once you have acquired a .dmg image file, you need to convert it to a .dd raw image. This can be achieved following these steps:
+1. Use sleuthkit's _mmls_ command to find the starting point of the container.
+2. Follow up by using sleuthkit's _mmcat_ command. An example would be: 
+```mmcat apfs_image.dmg 4 > apfs_volume.dd ```
+In this example "apfs_image.dmg" would represent the name of the extracted image, "4" is the starting point found through _mmls_ and "apfs_volume.dd" would be the name of the extracted image.
+
+
 # Filesystem Info
 
-This chapter is supposed to give a small look at the most important data structures of FAT, NTFS and ext4.
+This chapter is supposed to give a small look at the most important data structures of FAT, NTFS, ext4 and APFS.
 
 ## FAT
 
@@ -278,5 +287,74 @@ The journal guarantees a successful write operation. After a committed data tran
 saved to a 128MiB big section on the disk, the journal. From there it gets written to its final destination and can be
 restored in case of a power outage or data corruption during the write operation.
 
+## Apple File System (APFS)
 
+APFS is Apple's new proprietary file system, introduced in 2017 with macOS version 10.13. Despite allowing data migration, it bares minimal resemblance to its predecessor HFS+. More so it is comparable to other modern file systems such as ZFS, BTRFS and newer iterations of XFS. 
+
+APFS can be described as a double layered file system. The outer layer is the _Container layer_. A _Container_ is equivalent to one implementation of APFS. It acts as a managing instance of the file system, supervising higher level functions and information like block allocation (using the _Space Manager_ structure) and the checkpoint functionality. The most crucial information is stored in the _Container Superblock_. There are multiple instances of this structure present with a copy of the newest version always in block 0 of the _Container_.
+
+The inner layer is the _Volume layer_ and usually consists of multiple _Volumes_. _Volumes_ are somewhat comparable to traditional partitions, as they manage user data and operating systems. What separates them from traditional partitions is their lack of fixed size, as they all share the free space made available by the container. Like the container, the _Volume_ has its most crucial information stored in a _Volume Superblock_.
+
+### Object Header
+
+All file system structures (the only exception being the allocation bitmap) are stored as objects and assigned 32 byte headers containing general information about the object like its type, subtype and version. More importantly, the first 8 byte contain the calculated checksum of the object. The checksum is calculated by using a for 64 bit optimized version of Fletcher's checksum, with the entire object (minus the first 8 byte) serving as the functions input.
+
+All implemented hiding techniques recalculate and overwrite the checksum whenever an object is modified by a write or clear function. The used calculation of the checksum comes from and is under copyright by Jonas Plum's tool afro [that can be found by clicking here](https://github.com/cugu/afro/blob/master/afro/checksum.py) and is licensed under GPL3.0.
+
+### Container and Volume and their Superblocks
+
+The _Container_ can generally be split into 3 distinct parts. The first part contains the _Container_ metadata, which consists of the _Checkpoint Areas_ managing past states of the _Container_. A major part of the _Container_ metadata is the _Container Superblock_. The _Container Superblock_ contains a signature of 4 magic bytes (_NXSB_) as well as important elementary information such as:
+
+* block count 
+* block size 
+* _Volume Superblock IDs_ 
+* feature compatibilities 
+
+They also manage information needed for further traversal of the file system such as pointers to the object map and information about size and location of the _Checkpoint Areas_. 
+
+The second part contains the _Volume_ metadata. The most important structures contained are the _Volume Superblocks_.
+The _Volume Superblocks_ begin with their own magic byte signature (_APSB_) and manage information about their respective volumes, such as:
+
+* Reserved Blocks
+* Block Quota
+* Allocated Blocks
+* Feature compatibilities
+* Numbers of files and directories
+* _Volume_ name
+
+Like the _Container Superblock_, the _Volume Superblock_ also manages information needed for further traversal, such as pointers to the object map as well as  information about the extent tree.
+
+The third and last part is the _Volume_ content. It is usually the largest area and contains all non-filesystem data such as user data and (potentially multiple) operating system(s). Despite potential (optional) lower and upper restrictions 
+the _Volumes_ filling this section have variable sizes.
+
+
+### Nodes
+
+_Nodes_ have multiple important tasks within the file system. Which specific tasks they fulfill is dependent on their type as well as on their _Entries_. Generally Nodes are part of a B-Tree and can therefore have one of two (major) types, _Leaf_ or _Root_. While _Root Nodes_ are generally only used to structure the B-Tree by pointing to other _Nodes_ and managing general B-Tree information, _Leaf Nodes_ contain the actual data in form of _Entries_. _Entries_ are split into _Keys_ and _Values_. 
+
+The _Keys_ determine the type of _Entry_ and can contain additional information. There are 14 potential types used in APFS. Following is a list of all types: 
+
+* 0 - This type is officially called "Any", but is used in very specific instances, as it indicates an _Object ID to Block address mapping_.
+* 1 - This type manages _Snapshot Metadata_. 
+* 2 - This type indicated a  physical _Extent_ record.
+* 3 - This type indicates an _Inode entry_. Inodes contain metadata of files. A unique attribute of _Inodes_ (and Directory Records) is the addition of _Extended Fields_, which are implemented in multiples of 8 byte.
+* 4 - This type manages the _Extended Attributes_ of objects.
+* 5 - Type 5 is  called _Sibling Link_ - Here, an Inode is mapped to corresponding hard links.
+* 6 - This type manages information needed to read a _Data Stream_.
+* 7 - Type 7 manages the _Crypto State_.
+* 8 - This type indicates a _File Extent_.
+* 9 - This type represents a _Directory Record_. Like Inodes, they have an additional _Extended Fields_ part after the common Value section.
+* 10 - This entry type manages _Directory Stats_ like its name or the number of elements inside the directory.
+* 11 - Here, a Snapshot Name is saved.
+* 12 - This type is  called _Sibling Map_. Here, a hard link is mapped to corresponding inodes (the opposite of type 5).
+* 15 - This type indicates an _invalid_ entry.
+
+The _Value_ part of the entry usually contains all or most of the _Entries_ information. Its structure depends solely on the previously mentioned type.
+
+### Checkpoints
+The _Checkpoints_ are split into 2 different areas, the _Checkpoint Descriptor Area_ and the _Checkpoint Data Area_.
+
+In the _Checkpoint Descriptor Area_, previous (and the current) _Container Superblocks_ and blocks of _Checkpoint Metadata_ can be found. _Container Superblocks_ have unique object maps, but not every checkpoint has a unique set of _Volume Superblocks_. 
+
+The _Checkpoint Data Area_ manages structures such as the _Space Manager_ and _Reaper_ as well as data that was in-memory when the _Checkpoint_ was written to disk. Both areas are implemented as ring buffers and have a fixed size based on the _Container's_ size.
 
