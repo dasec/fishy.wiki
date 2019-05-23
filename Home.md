@@ -2,25 +2,25 @@ Welcome to the Wiki for _fishy_: A framework for filesystem based data hiding te
 
 This page will give you an introduction to _fishy_.
 
-If you are looking for a more in-depth presentation on the architecture of the system, [look here](https://github.com/MC68/Test/wiki/Architecture).
+If you are looking for a more in-depth presentation on the architecture of the system, [look here](https://github.com/dasec/fishy/wiki/Architecture).
 
-To get a more detailed look at the currently implemented Hiding Techniques, [visit this site](https://github.com/MC68/Test/wiki/Hiding-Techniques).
+To get a more detailed look at the currently implemented Hiding Techniques, [visit this site](https://github.com/dasec/fishy/wiki/Hiding-Techniques).
 
 This Wiki is based on the documentation found within the repository and the paper "_Adrian V. Kailus, Christian Hecht, Thomas Göbel und Lorenz Liebler, „fishy – Ein Framework zur Umsetzung von Verstecktechniken in Dateisystemen“, in D-A-CH Security, Gelsenkirchen (Germany), September 2018._".
 
 
 # Table of contents
 
-1. [What is _fishy_?](https://github.com/MC68/Test/wiki/Home#what-is-fishy)
-2. [Requirements](https://github.com/MC68/Test/wiki/Home#requirements)
-3. [Installation](https://github.com/MC68/Test/wiki/Home#installation)
-4. [Filesystems and Hiding Techniques](https://github.com/MC68/Test/wiki/Home#filesystems-and-hiding-techniques)
+1. [What is _fishy_?](https://github.com/dasec/fishy/wiki/Home#what-is-fishy)
+2. [Requirements](https://github.com/dasec/fishy/wiki/Home#requirements)
+3. [Installation](https://github.com/dasec/fishy/wiki/Home#installation)
+4. [Filesystems and Hiding Techniques](https://github.com/dasec/fishy/wiki/Home#filesystems-and-hiding-techniques)
 
 
 # What is _fishy_?
 _fishy_ is an anti-forensics toolkit for filesystem based hiding techniques. These hiding techniques usually exploit existing structures on the filesystem layer to hide data from conventional access methods. _fishy_ is intended to introduce people to the concept of established anti-forensics methods associated with data hiding.
 
-Furthermore, this framework is supposed to be easy to use and easy to expand with a consistent interface and extensive documentation. Due to its modular structure, adding compatibility with more filesystems or new hiding techniques can be easily done. For a more detailed introduction to _fishy_'s architecture, visit [this Wiki page dedicated to the architecture](https://github.com/MC68/Test/wiki/Architecture).
+Furthermore, this framework is supposed to be easy to use and easy to expand with a consistent interface and extensive documentation. Due to its modular structure, adding compatibility with more filesystems or new hiding techniques can be easily done. For a more detailed introduction to _fishy_'s architecture, visit [this Wiki page dedicated to the architecture](https://github.com/dasec/fishy/wiki/Architecture).
 
 _fishy_ was initiated by the da/sec research group and developed in cooperation with several bachelor students of the Hochschule Darmstadt (h_da), University of Applied Sciences.
 
@@ -148,7 +148,7 @@ Additionally, there are two more commands related to the hiding techniques:
 * fattools: Provides information about a FAT system
 * metadata: Provides information about data stored in a metadata file
 
-For further information on the hiding techniques, visit the [dedicated section](https://github.com/MC68/Test/wiki/Hiding-Techniques).
+For further information on the hiding techniques, visit the [dedicated section](https://github.com/dasec/fishy/wiki/Hiding-Techniques).
 
 
 
