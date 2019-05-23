@@ -2,25 +2,25 @@ Welcome to the Wiki for _fishy_: A framework for filesystem based data hiding te
 
 This page will give you an introduction to _fishy_.
 
-If you are looking for a more in-depth presentation on the architecture of the system, [look here](https://github.com/dasec/fishy/wiki/Architecture).
+If you are looking for a more in-depth presentation on the architecture of the system, [look here](https://github.com/MC68/Test/wiki/Architecture).
 
-To get a more detailed look at the currently implemented Hiding Techniques, [visit this site](https://github.com/dasec/fishy/wiki/Hiding-Techniques).
+To get a more detailed look at the currently implemented Hiding Techniques, [visit this site](https://github.com/MC68/Test/wiki/Hiding-Techniques).
 
 This Wiki is based on the documentation found within the repository and the paper "_Adrian V. Kailus, Christian Hecht, Thomas Göbel und Lorenz Liebler, „fishy – Ein Framework zur Umsetzung von Verstecktechniken in Dateisystemen“, in D-A-CH Security, Gelsenkirchen (Germany), September 2018._".
 
 
 # Table of contents
 
-1. [What is _fishy_?](https://github.com/dasec/fishy/wiki/Home#what-is-fishy)
-2. [Requirements](https://github.com/dasec/fishy/wiki/Home#requirements)
-3. [Installation](https://github.com/dasec/fishy/wiki/Home#installation)
-4. [Filesystems and Hiding Techniques](https://github.com/dasec/fishy/wiki/Home#filesystems-and-hiding-techniques)
+1. [What is _fishy_?](https://github.com/MC68/Test/wiki/Home#what-is-fishy)
+2. [Requirements](https://github.com/MC68/Test/wiki/Home#requirements)
+3. [Installation](https://github.com/MC68/Test/wiki/Home#installation)
+4. [Filesystems and Hiding Techniques](https://github.com/MC68/Test/wiki/Home#filesystems-and-hiding-techniques)
 
 
 # What is _fishy_?
 _fishy_ is an anti-forensics toolkit for filesystem based hiding techniques. These hiding techniques usually exploit existing structures on the filesystem layer to hide data from conventional access methods. _fishy_ is intended to introduce people to the concept of established anti-forensics methods associated with data hiding.
 
-Furthermore, this framework is supposed to be easy to use and easy to expand with a consistent interface and extensive documentation. Due to its modular structure, adding compatibility with more filesystems or new hiding techniques can be easily done. For a more detailed introduction to _fishy_'s architecture, visit [this Wiki page dedicated to the architecture](https://github.com/dasec/fishy/wiki/Architecture).
+Furthermore, this framework is supposed to be easy to use and easy to expand with a consistent interface and extensive documentation. Due to its modular structure, adding compatibility with more filesystems or new hiding techniques can be easily done. For a more detailed introduction to _fishy_'s architecture, visit [this Wiki page dedicated to the architecture](https://github.com/MC68/Test/wiki/Architecture).
 
 _fishy_ was initiated by the da/sec research group and developed in cooperation with several bachelor students of the Hochschule Darmstadt (h_da), University of Applied Sciences.
 
@@ -55,6 +55,7 @@ To build the framework you will need
 3. construct - parsing FAT filesystem - as of right now, use a construct version < 2.9 (2.8.2 was tested and is working)
 4. pytsk3 - parsing NTFS filesystem 
 5. simple-crypt - encryption of meta-data
+6. numpy - Calculating APFS checksums
 
 ## Testing
 For testing purposes you will need to also install
@@ -98,42 +99,47 @@ sudo apt-get install texlive-formats-extra
 ```
 
 # Filesystems and Hiding Techniques
-As of August 2018 _fishy_ supports three filesystems: FAT, NTFS and ext4. Each one has a set of hiding techniques that are already implemented.
+As of February 2019 _fishy_ supports four filesystems: FAT, NTFS, ext4 and APFS. Each one has a set of hiding techniques that are already implemented.
 
 In the following tables, "&#10003;" means the respective hiding technique has already been implemented, "&#10007;" means the hiding techniques have been researched and are considered in progress, and "-" means that the hiding technique is not compatible with the corresponding filesystem.
 
 ## Implemented Hiding Techniques
-|Command|FAT|NTFS|EXT4|Description|
-|-------|---|----|----|-----------|
-|fileslack|&#10003;|&#10003;|&#10003;|Uses file slack to hide data|
-|mftslack|-|&#10003;|-|Uses MFT Entry Slack|
-|addcluster|&#10003;|&#10003;|&#10007;|Allocate additional cluster to data|
-|badcluster|&#10003;|&#10003;|&#10007;|Bad Cluster allocation|
-|reserved_gdt_blocks|-|-|&#10003;|Exploit reserved GDT block|
-|superblock_slack|-|-|&#10003;|Exploit Superblock slack|
-|osd2|-|-|&#10003;|Use of osd2 Bytes in Inodes|
-|obso_faddr|-|-|&#10003;|Use of Inode field obso_faddr|
-|nanoseconds|-|&#10007;|&#10003;|Use of Nanosecond Timestamp part|
-
+|Command|FAT|NTFS|EXT4|APFS|Description|
+|-------|---|----|----|----|-----------|
+|fileslack|&#10003;|&#10003;|&#10003;|&#10007;|Uses file slack to hide data|
+|mftslack|-|&#10003;|-|-|Uses MFT Entry Slack|
+|addcluster|&#10003;|&#10003;|&#10007;|&#10007;|Allocate additional cluster to data|
+|badcluster|&#10003;|&#10003;|&#10007;|-|Bad Cluster allocation|
+|reserved_gdt_blocks|-|-|&#10003;|-|Exploit reserved GDT block|
+|superblock_slack|-|-|&#10003;|&#10003;|Exploit Superblock slack|
+|osd2|-|-|&#10003;|-|Use of osd2 Bytes in Inodes|
+|obso_faddr|-|-|&#10003;|-|Use of Inode field obso_faddr|
+|nanoseconds|-|&#10007;|&#10003;|&#10003;|Use of Nanosecond Timestamp part|
+|inode_padding|-|-|-|&#10003;|Use of Padding in Inodes|
+|write_gen_counter|-|-|-|&#10003;|Use of write counter in Inodes|
+|ext_field_padding|-|-|-|&#10003;|Use of dynamically created Extended Fields|
 
 ## Researched Hiding Techniques
 In addition to the ones already implemented, multiple other hiding techniques have been researched and are planned to be implemented, i.e., the development is currently in progress.
 
-|Command|FAT|NTFS|EXT4|Description|
-|-------|---|----|----|-----------|
-|ads|-|&#10007;|-|Use of Alternate Data Streams|
-|superblock_reserved|-|-|&#10007;|Use of reserved space in Superblocks|
-|superblock_backups|-|-|&#10007;|Exploitation of Superblock Backups|
-|bootsector|&#10007;|&#10007;|&#10007;|Exploitation of Partition Bootsector|
-|null_dir_entries|-|-|&#10007;|Exploitation of Directory Entries|
-|gdt_slack|-|-|&#10007;|Exploitation of GDT Slack Space|
-|groupdescr_reserved|-|-|&#10007;|Use of reserved space in Group Descriptor|
-|gdt_backups|-|-|&#10007;|Exploitation of GDT Backup Copies|
-|blockbitmap_slack|-|-|&#10007;|Exploitation of Block Bitmap Slack|
-|inodebitmap_slack|-|-|&#10007;|Exploitation of Inode Bitmap Slack|
-|inode_slack|-|-|&#10007;|Exploitation of Inode Record Slack|
-|inode_reserved|-|-|&#10007;|Use of reserved space in Inode Struct|
-|uninit_datastructure|-|-|&#10007;|Exploitation of Data Structures in Uninitialized Block Groups|
+|Command|FAT|NTFS|EXT4|APFS|Description|
+|-------|---|----|----|----|-----------|
+|ads|-|&#10007;|-|-|Use of Alternate Data Streams|
+|superblock_reserved|-|-|&#10007;|-|Use of reserved space in Superblocks|
+|superblock_backups|-|-|&#10007;|-|Exploitation of Superblock Backups|
+|bootsector|&#10007;|&#10007;|&#10007;|-|Exploitation of Partition Bootsector|
+|null_dir_entries|-|-|&#10007;|-|Exploitation of Directory Entries|
+|gdt_slack|-|-|&#10007;|-|Exploitation of GDT Slack Space|
+|groupdescr_reserved|-|-|&#10007;|-|Use of reserved space in Group Descriptor|
+|gdt_backups|-|-|&#10007;|-|Exploitation of GDT Backup Copies|
+|blockbitmap_slack|-|-|&#10007;|-|Exploitation of Block Bitmap Slack|
+|inodebitmap_slack|-|-|&#10007;|-|Exploitation of Inode Bitmap Slack|
+|inode_slack|-|-|&#10007;|-|Exploitation of Inode Record Slack|
+|inode_reserved|-|-|&#10007;|-|Use of reserved space in Inode Struct|
+|uninit_datastructure|-|-|&#10007;|-|Exploitation of Data Structures in Uninitialized Block Groups|
+|vol_list|-|-|-|&#10007;|Exploitation of list of Volume Superblock IDs found in Container Superblocks|
+|superblock_test|-|-|-|&#10007;|Use of fields in debugging/testing fields found in Container Superblocks|
+|unmount_logs|-|-|-|&#10007;|Use of Modification logs in Volume Superblocks|
 
 
 
@@ -142,7 +148,7 @@ Additionally, there are two more commands related to the hiding techniques:
 * fattools: Provides information about a FAT system
 * metadata: Provides information about data stored in a metadata file
 
-For further information on the hiding techniques, visit the [dedicated section](https://github.com/dasec/fishy/wiki/Hiding-Techniques).
+For further information on the hiding techniques, visit the [dedicated section](https://github.com/MC68/Test/wiki/Hiding-Techniques).
 
 
 
