@@ -1,13 +1,17 @@
 # Table of Contents
-1. [File Slack (FAT, NTFS, EXT4)](https://github.com/dasec/fishy/wiki/Hiding-Techniques#file-slack)
-2. [MFT Slack (NTFS)](https://github.com/dasec/fishy/wiki/Hiding-Techniques#mft-slack)
-3. [Additional Cluster Allocation (FAT, NTFS)](https://github.com/dasec/fishy/wiki/Hiding-Techniques#additional-cluster-allocation)
-4. [Bad Cluster Allocation (FAT, NTFS)](https://github.com/dasec/fishy/wiki/Hiding-Techniques#bad-cluster-allocation)
-5. [Reserved GDT Blocks (EXT4)](https://github.com/dasec/fishy/wiki/Hiding-Techniques#reserved-gdt-blocks)
-6. [Superblock Slack (EXT4)](https://github.com/dasec/fishy/wiki/Hiding-Techniques#superblock-slack)
-7. [OSD2 (EXT4)](https://github.com/dasec/fishy/wiki/Hiding-Techniques#osd2)
-8. [obso_faddr (EXT4)](https://github.com/dasec/fishy/wiki/Hiding-Techniques#obso_faddr)
-9. [Additional Commands (fattools, metadata)](https://github.com/dasec/fishy/wiki/Hiding-Techniques#additional-commands)
+1. [File Slack (FAT, NTFS, EXT4)](https://github.com/MC68/Test/wiki/Hiding-Techniques#file-slack)
+2. [MFT Slack (NTFS)](https://github.com/MC68/Test/wiki/Hiding-Techniques#mft-slack)
+3. [Additional Cluster Allocation (FAT, NTFS)](https://github.com/MC68/Test/wiki/Hiding-Techniques#additional-cluster-allocation)
+4. [Bad Cluster Allocation (FAT, NTFS)](https://github.com/MC68/Test/wiki/Hiding-Techniques#bad-cluster-allocation)
+5. [Reserved GDT Blocks (EXT4)](https://github.com/MC68/Test/wiki/Hiding-Techniques#reserved-gdt-blocks)
+6. [Superblock Slack (EXT4, APFS)](https://github.com/MC68/Test/wiki/Hiding-Techniques#superblock-slack)
+7. [OSD2 (EXT4)](https://github.com/MC68/Test/wiki/Hiding-Techniques#osd2)
+8. [obso_faddr (EXT4)](https://github.com/MC68/Test/wiki/Hiding-Techniques#obso_faddr)
+9. [Inode Padding (APFS)](https://github.com/MC68/Test/wiki/Hiding-Techniques#Inode-Padding)
+10. [write_gen (APFS)](https://github.com/MC68/Test/wiki/Hiding-Techniques#write_gen)
+11. [Timestamp Hiding (APFS)](https://github.com/MC68/Test/wiki/Hiding-Techniques#Timestamp-Hiding)
+12. [Extended Field Padding (APFS)](https://github.com/MC68/Test/wiki/Hiding-Techniques#Extended-Field-Padding)
+13. [Additional Commands (fattools, metadata)](https://github.com/MC68/Test/wiki/Hiding-Techniques#additional-commands)
 
 # File Slack
 The _fileslack_ subcommand provides functionality to read, write and clean the file slack of files in a filesystem.
@@ -28,7 +32,7 @@ __Capacity__: __High__ - Reliant on block size, cluster size and file sizes. (_(
 
 __Detectability__: __Medium__ - Testing with _fsck.fat_, _chkdsk_(NTFS) and fsck.ext4 show no immediate clues. Manual detection or detection via specific tools is easiest in EXT4 due to the fact that EXT4's slack is usually filled with zeroes. 
 
-__Stability__: _Low_ - If size of the original file changes the hidden data could be overwritten.
+__Stability__: __Low__ - If size of the original file changes the hidden data could be overwritten.
 
 ```
 # write into slack space
@@ -163,9 +167,12 @@ $ fishy -d testfs-ext4.dd reserved_gdt_blocks -m metadata.json -c
 
 # Superblock Slack
 
-The _superblock_slack_ subcommand provides methods to read, write and clean the slack of superblocks in an ext4 filesystem.
+The _superblock_slack_ subcommand provides methods to read, write and clean the slack of superblocks in an ext4 filesystem. The APFS version of this technique uses both types of superblocks as well as the corresponding object maps.
 Available for these filesystem types:
 * EXT4
+* APFS
+
+## EXT4
 
 Depending on the block size there can be a slack space after each copy of the superblock in every block group. If the block size in 1024 byte there will be no slack space as the superblock has a size of 1024 byte. The amount of copies of superblocks is dependent on the _sparse_super_ flag. If the flag is set there will be significantly less potential hiding space. 
 
@@ -179,8 +186,26 @@ __Detectability__: __High__ - Similar to the _GDT Reserved Blocks_ method, some 
 
 __Stability__: __High__ - Data in superblock slack will not be overwritten
 
+## APFS
+
+While both versions of this technique exploit the slackspace created by superblock structures, the APFS version of this technique is somewhat different from the EXT4 version. While the EXT4 implementation of this technique uses a single block type, the APFS version uses 4 block types of which 3 have unique amounts of slack space available.  
+
+The potential hiding space is dependent on the size of the container, as a larger container has more potential checkpoints and therefore more superblocks and object maps to write to. The sizes of potential hiding places differ for every block type:
+* Container Superblocks can hide 2616 Bytes
+* Container Object Maps and Volume Object Maps can hide 3984 Bytes
+* Volume Superblocks can hide 3060 Bytes
+
+All needed blocks are gathered and sorted by version number in specific lists through a complimentary _Checkpoint_ class. The technique then writes into the first entry of each list, only using older structures if there is more data to hide. Potential growth of the blocks has been taken into account when calculating the potential hiding space. Therefore hidden data can not be overwritten that way. An issue considering the stability of this technique is the unknown factor of the checkpoint write and overwrite system. At some point the Checkpoint Descriptor Area will be full and the oldest checkpoint will have to be overwritten. It is unknown if this write process could affect data written to the slack space.
+
+__Capacity__: __High__ - One standard checkpoint (1 Container Superblock and Object Map as well as 4 Volume Superblocks and Object Maps) can potentially hide 34776 Bytes of Data. Furthermore, the Capacity is dependent on the size of the container.
+
+__Detectability__: __Medium__ - Some forensic tools may locate the data hidden here, but the usage of multiple block types obfuscates a manual investigation further.
+
+__Stability__: __High/Low__ - The slack space will not be overwritten by potentially growing blocks, but the Checkpoint writing method could potentially overwrite data. If that is the case, Stability would drop based on the size of the hidden data and time the system is used.
+
+The command syntax is the same for both versions of the technique.
 ```
-# write int Superblock Slack
+# write into Superblock Slack
 $ echo "TOP SECRET" | fishy -d testfs-ext4.dd superblock_slack -m metadata.json -w
 # read hidden data from Superblock Slack
 $ fishy -d testfs-ext4.dd superblock_slack -m metadata.json -r
@@ -246,11 +271,115 @@ TOP SECRET
 $ fishy -d testfs-ext4.dd obso_faddr -m metadata.json -c
 ```
 
+# Inode Padding
+__Note: In its current form, this technique is not usable as data hidden with it is detected by _fsck_apfs_. Specifically, two different errors are noticed. One indicating that the first padding field can not be filled with data at all and the second requiring an unknown and so far unreferenced _has_uncompressed_size_ inode flag to be set.__
 
+The _inode_padding_ subcommand provides methods to read, write and clean the unused padding fields in an inode. Available for these filesystem types:
+* APFS
+
+The _inode_padding_ technique uses 2 unused padding fields that have a combined size of 10 bytes. The padding fields are always located at the end of the regular value part of an inode and separate it from the inodes' extended fields. As there are only 10 bytes of potential hiding space per inode available, only small amounts of data can be hidden. This technique is dependent on the size of the container and how many files it contains. 
+
+This technique uses a complimentary class named _InodeTable_ to gather all Inodes. The class traverses all Volume Object Maps and saves the node adresses and specific inode value offsets in a tuple list. The _inode_padding_ technique then uses this list to calculate the offset to the padding fields and write the given data to them.
+
+__Capacity__: __Low__ - It is only possible to write to 10 bytes per Inode.
+
+__Detectability__: __High__ - As of right now, this technique is detected by _fsck_apfs_ and should not be used to hide sensible data. 
+
+__Stability__: __High__ - The data can only be lost if the inode is deleted. Even in that case the data may be preserved in a snapshot.
+
+```
+# write into inode padding fields
+$ echo "TOP SECRET" | fishy -d testfs-apfs.dd inode_padding -m metadata.json -w
+# read hidden data from inode padding fields
+$ fishy -d testfs-apfs.dd inode_padding -m metadata.json -r
+TOP SECRET
+# clean up inode padding field
+$ fishy -d testfs-apfs.dd inode_padding -m metadata.json -c
+```
+
+# write_gen
+The _write_gen_ technique uses the inode field _write_gen_counter_ to hide up to 4 bytes of data per inode. Available for the following filesystem types:
+* APFS
+
+The field _write_gen_counter_ is a counter the increases when the inode or its data is modified. This leads to a potentially low stability. While the capacity is also quite low with only 4 bytes of possible hiding space per inode, it should be very hard to detect this method, as it is a field that is usually filled with data as well as being surrounded by fields that are usually not filled with zeroes.
+
+The general structure of this technique resembles the previously mentioned _inode_padding_ technique and functions in a very similar way. It uses the same complimentary class and its own structure is the same as _inode_padding's_, the only difference being the amount of data written, read or cleared.
+
+__Capacity__: __Low__ - There are only 4 bytes of hiding space per inode. Like other inode-dependent APFS techniques, the capacity rises proportionally to the amount of files in the system.
+
+__Detectability__: __Low__ - So far, _fsck_apfs_ does not find any issues. External forensic tools should also not be able to detect hidden data here, as the field seems to have no limits (besides size) on the data it can contain. A manual investigation should also prove difficult.
+
+__Stability__: __Low__ - Whenever the inode or its data is changed, this counter increases which could lead to data being partially overwritten.
+
+```
+# write into inode write_gen_counter fields
+$ echo "TOP SECRET" | fishy -d testfs-apfs.dd write_gen -m metadata.json -w
+# read hidden data from inode write_gen_counter fields
+$ fishy -d testfs-apfs.dd write_gen -m metadata.json -r
+TOP SECRET
+# clean up write_gen_counter fields
+$ fishy -d testfs-apfs.dd write_gen -m metadata.json -c
+```
+
+# Timestamp Hiding
+
+The _timestamp_hiding_ subcommand provides methods to write, read and clean the nanosecond part of 64 bit timestamps. Currently available for these filesystem types:
+* APFS
+
+APFS has multiple structures that include 64 bit nanosecond timestamps. This technique however focuses on the timestamps found in the systems' inodes. As of right now, all four timestamps are used:
+
+* Create Time - Time the record was created. Using only this timestamp would be the most stable version.
+* Mod Time - Date of the last time the record was modified.
+* Change Time - Date of the last time this records' attributes were modified.
+* Access Time - Date of the last time this record was accessed. 
+
+While this lowers the overall stability, it increases the capacity of this technique. Changing the technique to use only certain timestamps is easily doable as well. 
+
+As of right now, this technique writes data to the first 4 bytes of each timestamp. This could cause slight complications, as the seconds might be affected when writing to all 4 bytes. It has been observed that the seconds area slightly increases or decreases by a few seconds when data is being written or removed. A workaround to this issue is to only use the first 3 bytes instead of the first 4 bytes. Another workaround would be to use the exact amount of bits used by the nanosecond part of the timestamp. 
+
+__Capacity__: __Low__ - This version of the technique hides 16 bytes in one inode. This is the highest possible capacity for this technique unless non-inode timestamps such as the volume superblock timestamps are added.
+
+__Detectability__: __Medium__ - The currently implemented version also has a miniscule effect on the seconds part of the timestamp, which makes it slightly easier to detect. Implementing either workaround would lower the __Capacity__ but also affect the __Detectability__ in a positive way.
+
+__Stability__: __Medium__ - This current version uses all 4 timestamps, 3 of which could change, which would lead to overwritten data. Changing the technique to get a higher stability while having a lower capacity is possible and requires minimal changes.
+
+```
+# write into inode nanosecond timestamps
+$ echo "TOP SECRET" | fishy -d testfs-apfs.dd timestamp_hiding -m metadata.json -w
+# read hidden data from inode nanosecond timestamps
+$ fishy -d testfs-apfs.dd timestamp_hiding -m metadata.json -r
+TOP SECRET
+# clean up inode nanosecond timestamps
+$ fishy -d testfs-apfs.dd timestamp_hiding -m metadata.json -c
+```
+
+# Extended Field Padding
+The _xfield_padding_ techniques hides data in the padding generated by an inodes' extended fields. The size of the padding varies and depends on the size of the previous extended field. This technique is currently available for the following filesystem types: 
+* APFS
+
+The inode record entry types have a unique feature called Extended Fields that follow the regular entry contents. Usually, these fields’ sizes are a multiple of 8 bytes. However, some of these fields have variable sizes based on their content. If a field is not the right size, it is enlarged to the next possible multiple of 8 bytes by adding a padding field.
+
+While this technique is similar to the other APFS-specific techniques that hide data in the inodes, there are some additional steps for this technique. First, the table of contents for the extended field of an inode, which can be found at the end of the inode, has to be interpreted and the number of extended fields has to be extracted. Second, the sizes of the extended fields have to be extracted from the list of extended field headers. This list immediately follows the aforementioned table of contents.  Third, the sizes have to be used to determine if there is any padding among this set of extended fields and if so, the size of the padding has to be calculated. Once all padding fields have been found and calculated, the data can be hidden. 
+
+__Capacity__: __Low__ - Although the capacity of this technique is rather low, it is not possible to make a general statement about how capable this technique will be. Besides depending on the amount of created files and the total size of a file system, there is also a reliance on the size of some extended fields’ content, such as file names.
+
+__Detectability__: __Low__ - The file system check does not find any inconsistencies and a manual investigation would be difficult due to the dynamic and irregular nature of the extended fields and their padding. The reconstruction of already found hidden data would be somewhat easier since the size of each extended field is known through its header.
+
+__Stability__: __Medium__ - While the dynamic and irregular nature of the extended fields is beneficial to the detectability of this technique, it is detrimental to its stability. Not all dynamic extended fields are known, but one of them is the file name. If the file name is changed, the size of the field may also change and could overwrite the hidden data in this extended field padding, possibly corrupting the entire set of hidden data.
+
+```
+# write into inode extended field padding
+$ echo "TOP SECRET" | fishy -d testfs-apfs.dd xfield_padding -m metadata.json -w
+# read hidden data from inode extended field padding
+$ fishy -d testfs-apfs.dd xfield_padding -m metadata.json -r
+TOP SECRET
+# clean up inode extended field padding
+$ fishy -d testfs-apfs.dd xfield_padding -m metadata.json -c
+```
 
 # Additional Commands
 
-In addition to creating a test image (to see how that's done [visit this page](https://github.com/dasec/fishy/wiki/Architecture#generating-test-images)) and the hiding techniques, there are two more commands to help you use this toolkit.
+In addition to creating a test image (to see how that's done [visit this page](https://github.com/MC68/Test/wiki/Architecture#generating-test-images)) and the hiding techniques, there are two more commands to help you use this toolkit.
 
 ## FATtools
 
