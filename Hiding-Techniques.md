@@ -339,7 +339,7 @@ As of right now, this technique writes data to the first 4 bytes of each timesta
 
 __Capacity__: __Low__ - This version of the technique hides 16 bytes in one inode. This is the highest possible capacity for this technique unless non-inode timestamps such as the volume superblock timestamps are added.
 
-__Detectability__: __Medium__ - The currently implemented version also has a miniscule effect on the seconds part of the timestamp, which makes it slightly easier to detect. Implementing either workaround would lower the __Capacity__ but also affect the __Detectability__ in a positive way.
+__Detectability__: __Low__ - The currently implemented version also has a miniscule effect on the seconds part of the timestamp, which makes it slightly easier to detect. Implementing either workaround would lower the __Capacity__ but also affect the __Detectability__ in a positive way.
 
 __Stability__: __Medium__ - This current version uses all 4 timestamps, 3 of which could change, which would lead to overwritten data. Changing the technique to get a higher stability while having a lower capacity is possible and requires minimal changes.
 
