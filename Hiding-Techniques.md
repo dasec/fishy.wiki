@@ -309,7 +309,7 @@ __Capacity__: __Low__ - There are only 4 bytes of hiding space per inode. Like o
 
 __Detectability__: __Low__ - So far, _fsck_apfs_ does not find any issues. External forensic tools should also not be able to detect hidden data here, as the field seems to have no limits (besides size) on the data it can contain. A manual investigation should also prove difficult.
 
-__Stability__: __Low__ - Whenever the inode or its data is changed, this counter increases which could lead to data being partially overwritten.
+__Stability__: __Medium__ - Whenever the inode or its data is changed, this counter increases which could lead to data being partially overwritten.
 
 ```
 # write into inode write_gen_counter fields
