@@ -279,7 +279,7 @@ The _inode_padding_ subcommand provides methods to read, write and clean the unu
 
 The _inode_padding_ technique uses 2 unused padding fields that have a combined size of 10 bytes. The padding fields are always located at the end of the regular value part of an inode and separate it from the inodes' extended fields. As there are only 10 bytes of potential hiding space per inode available, only small amounts of data can be hidden. This technique is dependent on the size of the container and how many files it contains. 
 
-This technique uses a complimentary class named _InodeTable_ to gather all Inodes. The class traverses all Volume Object Maps and saves the node adresses and specific inode value offsets in a tuple list. The _inode_padding_ technique then uses this list to calculate the offset to the padding fields and write the given data to them.
+This technique uses a complimentary class named _InodeTable_ to gather all Inodes. The class traverses all Volume Object Maps and saves the node adresses and specific inode value offsets in a tuple list. The _inode_padding_ technique then uses this list to calculate the offset to the padding fields and writes the given data to that address.
 
 __Capacity__: __Low__ - It is only possible to write to 10 bytes per Inode.
 
@@ -301,9 +301,9 @@ $ fishy -d testfs-apfs.dd inode_padding -m metadata.json -c
 The _write_gen_ technique uses the inode field _write_gen_counter_ to hide up to 4 bytes of data per inode. Available for the following filesystem types:
 * APFS
 
-The field _write_gen_counter_ is a counter the increases when the inode or its data is modified. This leads to a potentially low stability. While the capacity is also quite low with only 4 bytes of possible hiding space per inode, it should be very hard to detect this method, as it is a field that is usually filled with data as well as being surrounded by fields that are usually not filled with zeroes.
+The field _write_gen_counter_ is a counter the increases when the inode or its data is modified. This potentially impacts this technique's stability negatively. While the capacity is also quite low with only 4 bytes of possible hiding space per inode, it should be very hard to detect this method, as the field has no disallowed values and is usually surrounded by other used fields.
 
-The general structure of this technique resembles the previously mentioned _inode_padding_ technique and functions in a very similar way. It uses the same complimentary class and its own structure is the same as _inode_padding's_, the only difference being the amount of data written, read or cleared.
+The general structure of this technique resembles the previously mentioned _inode_padding_ technique and functions in a very similar way. It uses the same complimentary class and its own structure is the same as _inode_padding's_, the only differences being the amount of data written, read or cleared and the address used.
 
 __Capacity__: __Low__ - There are only 4 bytes of hiding space per inode. Like other inode-dependent APFS techniques, the capacity rises proportionally to the amount of files in the system.
 
