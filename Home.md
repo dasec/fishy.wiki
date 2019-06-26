@@ -41,7 +41,7 @@ There is currently no automatic encryption when hiding data. If the data is supp
 
 * [2] Thomas Göbel and Harald Baier, „fishy – A Framework for Implementing Filesystem-based Data Hiding Techniques“, in Proceedings of the 10th EAI International Conference on Digital Forensics & Cyber Crime (ICDF2C), New Orleans (United States), September 2018.
 
-* [3] Thomas Göbel, Jan Türr and Harald Baier, „Revisiting Data Hiding Techniques for Apple File System“, in The 12th International Workshop on Digital Forensics to be held in conjunction with the 14th International Conference on Availability, Reliability and Security, August 2019.
+* [3] Thomas Göbel, Jan Türr and Harald Baier, „Revisiting Data Hiding Techniques for Apple File System“, in The 12th International Workshop on Digital Forensics to be held in conjunction with the 14th International Conference on Availability, Reliability and Security, Canterbury (UK), August 2019.
 
 ## Attribution
 Any publications using the code must cite and reference the conference paper [1] and [2].
