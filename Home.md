@@ -24,7 +24,7 @@ Furthermore, this framework is supposed to be easy to use and easy to expand wit
 
 _fishy_ was initiated by the da/sec research group and developed in cooperation with several bachelor students of the Hochschule Darmstadt (h_da), University of Applied Sciences.
 
-Student members: Adrian Kailus, Christian Hecht, Matthias Greune, Deniz Celik, Tim Christen, Dustin Kern, Yannick Mau and Patrick Naili.
+Student members: Adrian Kailus, Christian Hecht, Matthias Greune, Deniz Celik, Tim Christen, Dustin Kern, Yannick Mau, Patrick Naili and Jan Türr.
 
 da/sec members: Thomas Göbel, Sebastian Gärtner and Lorenz Liebler.
 
