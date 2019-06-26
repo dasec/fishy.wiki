@@ -272,18 +272,17 @@ $ fishy -d testfs-ext4.dd obso_faddr -m metadata.json -c
 ```
 
 # Inode Padding
-__Note: In its current form, this technique is not usable as data hidden with it is detected by _fsck_apfs_. Specifically, two different errors are noticed. One indicating that the first padding field can not be filled with data at all and the second requiring an unknown and so far unreferenced _has_uncompressed_size_ inode flag to be set.__
 
 The _inode_padding_ subcommand provides methods to read, write and clean the unused padding fields in an inode. Available for these filesystem types:
 * APFS
 
-The _inode_padding_ technique uses 2 unused padding fields that have a combined size of 10 bytes. The padding fields are always located at the end of the regular value part of an inode and separate it from the inodes' extended fields. As there are only 10 bytes of potential hiding space per inode available, only small amounts of data can be hidden. This technique is dependent on the size of the container and how many files it contains. 
+The _inode_padding_ technique uses an unused padding field that has a size of 8 bytes. The padding field is always located at the end of the regular value part of an inode and separates it from the inodes' extended fields. As there are only 8 bytes of potential hiding space per inode available, only small amounts of data can be hidden. This technique is dependent on the size of the container and how many files it contains. In addition to recalculating the node's checksum, this technique requires a specific inode flag to be set (has-uncompressed-size flag: __0x40000__).
 
 This technique uses a complimentary class named _InodeTable_ to gather all Inodes. The class traverses all Volume Object Maps and saves the node adresses and specific inode value offsets in a tuple list. The _inode_padding_ technique then uses this list to calculate the offset to the padding fields and writes the given data to that address.
 
-__Capacity__: __Low__ - It is only possible to write to 10 bytes per Inode.
+__Capacity__: __Low__ - It is only possible to write to 8 bytes per Inode.
 
-__Detectability__: __High__ - As of right now, this technique is detected by _fsck_apfs_ and should not be used to hide sensible data. 
+__Detectability__: __Medium__ - While the data is reasonably well hidden within the usually unused inode padding field, a manual investigation or forensic tools with a focus on APFS could detect it. An additional hint towards an easier detection could the changed inode flag. 
 
 __Stability__: __High__ - The data can only be lost if the inode is deleted. Even in that case the data may be preserved in a snapshot.
 
