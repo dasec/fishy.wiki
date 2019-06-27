@@ -36,7 +36,7 @@ __Stability__: __Low__ - If size of the original file changes the hidden data co
 
 ```
 # write into slack space
-$ echo "TOP SECRET" | fishy -d testfs-fat12.dd fileslack -d myfile.txt -m metadata.
+$ echo "TOP SECRET" | fishy -d testfs-fat12.dd fileslack -t myfile.txt -m metadata.
 ˓→json -w
 # read from slack space
 $ fishy -d testfs-fat12.dd fileslack -m metadata.json -r
@@ -44,7 +44,7 @@ TOP SECRET
 # wipe slack space
 $ fishy -d testfs-fat12.dd fileslack -m metadata.json -c
 # show info about slack space of a file
-$ fishy -d testfs-fat12.dd fileslack -m metadata.json -d myfile.txt -i
+$ fishy -d testfs-fat12.dd fileslack -m metadata.json -t myfile.txt -i
 File: myfile.txt
 Occupied in last cluster: 4
 Ram Slack: 508
@@ -102,7 +102,7 @@ __Stability__: __Low__ - Hidden data can be overwritten if associated files grow
 
 ```
 # Allocate additional clusters for a file and hide data in it
-$ echo "TOP SECRET" | fishy -d testfs-fat12.dd addcluster -d myfile.txt -m metadata.
+$ echo "TOP SECRET" | fishy -d testfs-fat12.dd addcluster -t myfile.txt -m metadata.
 ˓→json -w
 # read hidden data from additionally allocated clusters
 $ fishy -d testfs-fat12.dd addcluster -m metadata.json -r
